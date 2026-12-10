@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Claves</title>
+    <meta name="description" content="Generador de claves aleatorias" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="./index.html"><span>INICIO</span></a>
+    </header>
+
+    <main class="main">
+      <section class="pass">
+        <div class="title"><h2>Crea tu contraseña segura</h2></div>
+        <div class="passwordForm">
+          <label for="length">Longitud de la contraseña (12-50):</label>
+          <input
+            type="number"
+            id="length"
+            name="length"
+            min="12"
+            max="50"
+            value="12"
+          />
+          <button type="button" id="generate-password-btn">
+            Generar contraseña
+          </button>
+          <div id="password-result" class="password-result"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="./index.html">INICIO</a>
+        <a href="./digital-clock.html">RELOJ DIGITAL</a>
+        <a href="./key-generator.html">GENERADOR DE CLAVES</a>
+        <a href="./short-list.html">LINKS</a>
+      </nav>
+      <p>© 2024 Generador de Claves. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/password.js"></script>
+    <script src="js/background.js"></script>
+  </body>
+</html>

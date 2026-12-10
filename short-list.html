@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Links</title>
+    <meta name="description" content="Lista de enlaces útiles" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="./index.html"><span>INICIO</span></a>
+    </header>
+
+    <main class="main">
+      <section class="list">
+        <div class="title"><h2>Lista de enlaces útiles</h2></div>
+        <div class="input-container">
+          <input type="text" id="name-input" placeholder="nombre del enlace" />
+          <input type="text" id="url-input" placeholder="URL del enlace" />
+          <button class="add-link-btn" type="button" id="add-link-btn">
+            Agregar enlace
+          </button>
+        </div>
+
+        <ul id="link-container" class="link-container"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <nav>
+        <a href="./index.html">INICIO</a>
+        <a href="./digital-clock.html">RELOJ DIGITAL</a>
+        <a href="./key-generator.html">GENERADOR DE CLAVES</a>
+        <a href="./short-list.html">LINKS</a>
+      </nav>
+      <p>© 2024 My Links. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/background.js"></script>
+    <script src="js/links.js"></script>
+  </body>
+</html>
