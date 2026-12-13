@@ -24,8 +24,12 @@ function normalizeUrl(url) {
 function initLinkManager() {
   const nameInput = document.getElementById("name-input");
   const urlInput = document.getElementById("url-input");
-  const addButton = document.getElementById("add-link-btn");
-  const linksContainer = document.getElementById("link-container");
+  const addButton =
+    document.getElementById("add-link-btn") ||
+    document.getElementById("add-link-button");
+  const linksContainer =
+    document.getElementById("link-container") ||
+    document.getElementById("links-container");
 
   if (!nameInput || !urlInput || !addButton || !linksContainer) {
     return;

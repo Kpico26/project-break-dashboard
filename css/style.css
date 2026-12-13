@@ -288,7 +288,21 @@ input[type="number"] {
 
 .footer nav {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.footer nav a {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer nav a:hover,
+.footer nav a:focus-visible {
+  color: #ffe5c1;
+  text-decoration: underline;
 }
 
 .footer img {
@@ -301,6 +315,7 @@ body:not(#index) .footer {
   right: 24px;
   bottom: 20px;
   width: auto;
+  max-width: calc(100vw - 48px);
 }
 
 /* Responsive */

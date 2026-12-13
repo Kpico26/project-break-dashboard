@@ -38,7 +38,7 @@ function updateClock() {
   const dateElement = document.getElementById("date");
   const messageElement = document.getElementById("message");
 
-  if (!timeElement || !dateElement || !messageElement) {
+  if (!timeElement || !dateElement) {
     return;
   }
 
