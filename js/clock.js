@@ -39,7 +39,7 @@ function updateClock() {
   const messageElement = document.getElementById("message");
 
   if (!timeElement || !dateElement) {
-    return;
+    return false;
   }
 
   const now = new Date();
@@ -52,7 +52,12 @@ function updateClock() {
   if (messageElement) {
     messageElement.textContent = getTimeMessage(hours, minutes);
   }
+  return true;
 }
 
-updateClock();
-setInterval(updateClock, 1000);
+if (updateClock()) {
+  console.log("[clock] Clock initialized; updating every second.");
+  setInterval(updateClock, 1000);
+} else {
+  console.warn("[clock] Initialization skipped: clock elements not found.");
+}

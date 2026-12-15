@@ -42,18 +42,27 @@ async function initWeather(city = DEFAULT_CITY) {
   const currentWeatherContainer = document.getElementById("current-weather");
   const forecastContainer = document.getElementById("forecast-weather");
   if (!currentWeatherContainer || !forecastContainer) {
+    console.warn("[weather] Initialization skipped: weather containers not found.");
     return;
   }
   const url = `https://api.weatherapi.com/v1/forecast.json?key=${WEATHER_API_KEY}&q=${encodeURIComponent(city)}&days=1&aqi=no&lang=es`;
 
   try {
+    console.log(`[weather] Requesting forecast for ${city}.`);
     const response = await fetch(url);
+    console.log("[weather] API response:", {
+      status: response.status,
+      contentType: response.headers.get("content-type"),
+    });
     if (!response.ok) {
       throw new Error(`Error fetching weather data: ${response.statusText}`);
     }
     const weatherData = await response.json();
     renderCurrentWeather(currentWeatherContainer, weatherData);
     renderHourlyForecast(forecastContainer, weatherData);
+    console.log(
+      `[weather] Weather rendered for ${weatherData.location.name}; ${weatherData.forecast.forecastday[0].hour.length} hourly entries.`,
+    );
   } catch (error) {
     console.error("Error fetching weather data:", error);
     currentWeatherContainer.innerHTML =

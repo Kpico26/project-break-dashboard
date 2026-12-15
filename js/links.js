@@ -3,14 +3,18 @@ const STORAGE_KEY = "dashboard_links";
 function loadLinks() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
+    const links = raw ? JSON.parse(raw) : [];
+    console.log(`[links] Loaded ${links.length} saved link(s).`);
+    return links;
+  } catch (error) {
+    console.error("[links] Could not load saved links:", error);
     return [];
   }
 }
 
 function saveLinks(links) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+  console.log(`[links] Saved ${links.length} link(s).`);
 }
 
 function normalizeUrl(url) {
@@ -32,6 +36,7 @@ function initLinkManager() {
     document.getElementById("links-container");
 
   if (!nameInput || !urlInput || !addButton || !linksContainer) {
+    console.warn("[links] Initialization skipped: link manager elements not found.");
     return;
   }
 
@@ -53,6 +58,7 @@ function initLinkManager() {
         savedLinks = savedLinks.filter((item) => item.id !== link.id);
         saveLinks(savedLinks);
         renderLinks();
+        console.log(`[links] Link removed; ${savedLinks.length} remaining.`);
       });
       listItems.appendChild(anchor);
       listItems.appendChild(deleteButton);
@@ -70,11 +76,13 @@ function initLinkManager() {
     savedLinks.push(newLink);
     saveLinks(savedLinks);
     renderLinks();
+    console.log(`[links] Link added; ${savedLinks.length} total.`);
     nameInput.value = "";
     urlInput.value = "";
     nameInput.focus();
   });
   renderLinks();
+  console.log("[links] Manager initialized.");
 }
 
 initLinkManager();

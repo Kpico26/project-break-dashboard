@@ -37,11 +37,14 @@ function initPasswordGenerator() {
   const passwordResult = document.getElementById("password-result");
 
   if (!passwordLengthInput || !generateButton || !passwordResult) {
+    console.warn("[password] Initialization skipped: generator elements not found.");
     return;
   }
+  console.log("[password] Generator initialized.");
   generateButton.addEventListener("click", () => {
     const length = Number.parseInt(passwordLengthInput.value, 10);
     if (isNaN(length) || length < 12 || length > 50) {
+      console.warn("[password] Generation skipped: length must be between 12 and 50.");
       alert("Por favor, ingrese un número válido entre 12 y 50.");
       return;
     }
@@ -53,6 +56,7 @@ function initPasswordGenerator() {
     codeSpan.textContent = password;
     passwordResult.appendChild(label);
     passwordResult.appendChild(codeSpan);
+    console.log(`[password] Password generated (length: ${length}).`);
   });
 }
 

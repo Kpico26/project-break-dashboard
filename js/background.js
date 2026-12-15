@@ -15,8 +15,10 @@ function setrandomBackground() {
   const randomIndex = Math.floor(Math.random() * background.length);
   const randomBackground = background[randomIndex];
   document.body.style.backgroundImage = `url(${randomBackground})`;
+  console.log(`[background] Background set: ${randomBackground}`);
 }
 
 setrandomBackground();
 
 setInterval(setrandomBackground, 15000);
+console.log("[background] Rotation initialized; changing every 15 seconds.");
